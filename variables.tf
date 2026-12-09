@@ -19,11 +19,19 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.dx_hosted_connections : (
+        contains(["1Gbps", "2Gbps", "5Gbps", "10Gbps", "25Gbps", "100Gbps", "400Gbps", "50Mbps", "100Mbps", "200Mbps", "300Mbps", "400Mbps", "500Mbps"], v.bandwidth)
+      )
+    ])
+    error_message = "must be one of: \"1Gbps\", \"2Gbps\", \"5Gbps\", \"10Gbps\", \"25Gbps\", \"100Gbps\", \"400Gbps\", \"50Mbps\", \"100Mbps\", \"200Mbps\", \"300Mbps\", \"400Mbps\", \"500Mbps\""
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.dx_hosted_connections : (
         v.vlan >= 1 && v.vlan <= 4094
       )
     ])
     error_message = "must be between 1 and 4094"
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
